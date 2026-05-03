@@ -1,0 +1,3 @@
+Implementujte vhodnou datovou strukturu pro reprezentaci neorientovaného grafu s ohodnocenými hranami a implementujte
+alespoň dva odlišné algoritmy pro hledání minimální kostry (např. hladový, Primův, Borůvkův ap.).
+Program by měl umět načíst vstup ze souboru a vypsat výsledek do souboru.
