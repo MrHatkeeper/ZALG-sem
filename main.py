@@ -19,11 +19,11 @@ def generateInput(num: int):
             if random.random() < 0.7:
                 weight = random.randint(1, 5)
                 out[i].append((j, weight))
+                out[j].append((i, weight))
 
     with open("input.txt", "w") as f:
         for k, v in out.items():
             f.write(f"{k}: {v}\n")
-    print(out)
     return out
 
 
@@ -44,7 +44,7 @@ def parseInput():
 
 
 if __name__ == '__main__':
-    # generateInput(4)
+    #generateInput(4)
     inpt = parseInput()
     k = Kruskal(inpt)
     print(k.findSkeleton())
