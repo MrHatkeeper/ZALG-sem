@@ -1,5 +1,6 @@
 import random
 
+from Boruvka import Boruvka
 from Kruskal import Kruskal
 
 
@@ -46,5 +47,7 @@ def parseInput():
 if __name__ == '__main__':
     #generateInput(4)
     inpt = parseInput()
-    k = Kruskal(inpt)
-    print(k.findSkeleton())
+    """k = Kruskal(inpt)
+    print(k.findSkeleton())"""
+    b = Boruvka(inpt)
+    print(b.findSkeleton())

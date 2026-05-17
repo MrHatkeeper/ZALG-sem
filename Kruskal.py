@@ -7,13 +7,12 @@ class Kruskal:
 
         self.setup()
 
-
     def findSkeleton(self):
         for edge in self.edges:
             if self.findRoot(edge[1]) != self.findRoot(edge[0]):
                 self.skeleton[edge[0]].append([edge[1], edge[2]])
                 self.skeleton[edge[1]].append([edge[0], edge[2]])
-                self.components[self.findRoot(edge[1])] = self.findRoot(edge[0])                
+                self.components[self.findRoot(edge[1])] = self.findRoot(edge[0])
         return self.skeleton
 
     def findRoot(self, x):
