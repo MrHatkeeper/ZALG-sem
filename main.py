@@ -45,9 +45,9 @@ def parseInput():
 
 
 if __name__ == '__main__':
-    #generateInput(4)
+    generateInput(9)
     inpt = parseInput()
-    """k = Kruskal(inpt)
-    print(k.findSkeleton())"""
+    k = Kruskal(inpt)
+    print(k.findSkeleton())
     b = Boruvka(inpt)
     print(b.findSkeleton())
