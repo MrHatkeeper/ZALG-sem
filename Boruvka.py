@@ -4,42 +4,50 @@ from math import inf
 class Boruvka:
     def __init__(self, inpt):
         self.graph = inpt
-        self.components = {}
+        self.parent = {}
+        self.edges = set()
         self.skeleton = {}
 
         self.setup()
+        self.components = len(self.parent)
 
     def findSkeleton(self):
-        while len(self.components) > 1:
-            cheapestEdges = set()
-            for component in self.components:
-                cheapestEdges.add(self.getCheapestEdge(component))
-            for cheapestEdge in cheapestEdges:
-                self.skeleton[cheapestEdge[0]].append([cheapestEdge[1], cheapestEdge[2]])
-                self.skeleton[cheapestEdge[1]].append([cheapestEdge[0], cheapestEdge[2]])
-                parent1 = self.getParent(cheapestEdge[1])
-                parent0 = self.getParent(cheapestEdge[0])
-                self.components[parent0] += self.components[parent1]
-                self.components.pop(parent1, None)
-                print(self.components)
+        while self.components > 1:
+            bestEdges = {}
+
+            for edge in self.edges:
+                parentU = self.getParent(edge[0])
+                parentV = self.getParent(edge[1])
+
+                if parentU == parentV:
+                    continue
+
+                if parentU not in bestEdges.keys() or edge[2] < bestEdges[parentU][2]:
+                    bestEdges[parentU] = edge
+                if parentV not in bestEdges.keys() or edge[2] < bestEdges[parentV][2]:
+                    bestEdges[parentV] = edge
+
+            for edge in bestEdges.values():
+                parentU = self.getParent(edge[0])
+                parentV = self.getParent(edge[1])
+
+                if parentU != parentV:
+                    self.skeleton[edge[0]].append([edge[1], edge[2]])
+                    self.skeleton[edge[1]].append([edge[0], edge[2]])
+                    self.parent[parentV] = parentU
+                    self.components -= 1
+
         return self.skeleton
 
-    def getParent(self, child):
-        for parent in self.components:
-            if child in self.components[parent]:
-                return parent
-        return None
-
-    def getCheapestEdge(self, component):
-        cheapestEdge = (-1, -1, inf)
-        for findingComponent in self.components[component]:
-            edges = self.graph[findingComponent]
-            for edge in edges:
-                if edge[0] not in self.components[component] and edge[1] < cheapestEdge[2]:
-                    cheapestEdge = (min(findingComponent, edge[0]), max(findingComponent, edge[0]), edge[1])
-        return cheapestEdge
+    def getParent(self, node):
+        if node != self.parent[node]:
+            return self.parent[node]
+        return self.parent[node]
 
     def setup(self):
         for node in self.graph.keys():
-            self.components[node] = [node]
+            self.parent[node] = node
             self.skeleton[node] = []
+            for edge in self.graph[node]:
+                if (min(edge[0], node), max(edge[0], node), edge[1]) not in self.edges:
+                    self.edges.add((min(edge[0], node), max(edge[0], node), edge[1]))
