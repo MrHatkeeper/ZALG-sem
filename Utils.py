@@ -3,7 +3,7 @@ Soubor s pomocnými funkcemi
 """
 
 
-def setup(graph):
+def getEdges(graph):
     """
     Funkce pro získání všechn hran v grafu pro jednodušší práci.
     :param graph: dict[int, list[tuple[int, int]]] (neorientovaný graf)

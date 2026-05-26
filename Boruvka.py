@@ -4,12 +4,12 @@ import Utils
 class Boruvka:
     def __init__(self, inpt):
         """
-        :param graph: dict[int, tuple[int, int, int]]
+        :param inpt: dict[int, tuple[int, int]] (neorientovaný graf ze vstupu)
         """
         self.graph = inpt
         self.skeleton = {node: [] for node in inpt}
         self.parents = {node: node for node in inpt}
-        self.edges = Utils.setup(self.graph)
+        self.edges = Utils.getEdges(self.graph)
 
         self.components = len(self.parents)
 

@@ -4,12 +4,12 @@ import Utils
 class Kruskal:
     def __init__(self, graph):
         """
-        :param graph: dict[int, tuple[int, int, int]]
+        :param graph: dict[int, tuple[int, int]] (neorientovaný graf ze vstupu)
         """
         self.graph = graph
         self.skeleton = {node: [] for node in graph}
         self.parents = {node: node for node in graph}
-        self.edges = sorted(Utils.setup(self.graph), key=lambda x: x[2])
+        self.edges = sorted(Utils.getEdges(self.graph), key=lambda x: x[2])
 
     def findSkeleton(self):
         """
