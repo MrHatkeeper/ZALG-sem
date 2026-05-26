@@ -5,7 +5,11 @@ from Kruskal import Kruskal
 
 
 def generateInput(num: int):
-    #TODO přepiš, aby to bylo obousměrné
+    """
+    Funkce vytvoří vstupní data (neorientovaný graf) a uloží je do souboru "input.txt". Pro každý vrchol vytvoří náhodný počet hran.
+    :param num: počet vrcholů pro vytvoření
+    :return: dict[int, tuple[int] (neorientovaný graf)
+    """
     out = {}
 
     for i in range(num):
@@ -28,7 +32,27 @@ def generateInput(num: int):
     return out
 
 
+def generateOutput(out: dict, algo: str):
+    """
+    Funkce pro zapsání výstupu algoritmů do soborů outputBoruvka.txt a outputKruskal.txt.
+    :param out: nezformátovaná minimální kostra grafu
+    :param algo: typ algoritmu, kterým byla kostra vyhodnocována
+    """
+    if algo == "k":
+        with open("outputKruskal.txt", "w") as f:
+            for k, v in out.items():
+                f.write(f"{k}: {v}\n")
+    if algo == "b":
+        with open("outputBoruvka.txt", "w") as f:
+            for k, v in out.items():
+                f.write(f"{k}: {v}\n")
+
+
 def parseInput():
+    """
+    Funkce pro zformátování vstupního grafu pro algoritmy.
+    :return: dict[int, tuple[int, int]]
+    """
     out = {}
     with (open("input.txt", "r") as f):
         lines = f.readlines()
@@ -48,6 +72,10 @@ if __name__ == '__main__':
     generateInput(9)
     inpt = parseInput()
     k = Kruskal(inpt)
-    print(k.findSkeleton())
     b = Boruvka(inpt)
-    print(b.findSkeleton())
+    kSkeleton = k.findSkeleton()
+    bSkeleton = b.findSkeleton()
+    print("Kruskal: ", kSkeleton)
+    print("Borůvka: ", bSkeleton)
+    generateOutput(bSkeleton, "b")
+    generateOutput(kSkeleton, "k")

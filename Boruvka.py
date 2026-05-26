@@ -1,14 +1,16 @@
-from math import inf
+import Utils
 
 
 class Boruvka:
     def __init__(self, inpt):
+        """
+        :param graph: dict[int, tuple[int, int, int]]
+        """
         self.graph = inpt
-        self.parents = {}
-        self.edges = set()
-        self.skeleton = {}
+        self.skeleton = {node: [] for node in inpt}
+        self.parents = {node: node for node in inpt}
+        self.edges = Utils.setup(self.graph)
 
-        self.setup()
         self.components = len(self.parents)
 
     def findSkeleton(self):
@@ -16,8 +18,8 @@ class Boruvka:
             bestEdges = {}
 
             for edge in self.edges:
-                parentU = self.getParent(edge[0])
-                parentV = self.getParent(edge[1])
+                parentU = Utils.getParent(edge[0], self.parents)
+                parentV = Utils.getParent(edge[1], self.parents)
 
                 if parentU == parentV:
                     continue
@@ -28,8 +30,8 @@ class Boruvka:
                     bestEdges[parentV] = edge
 
             for edge in bestEdges.values():
-                parentU = self.getParent(edge[0])
-                parentV = self.getParent(edge[1])
+                parentU = Utils.getParent(edge[0], self.parents)
+                parentV = Utils.getParent(edge[1], self.parents)
 
                 if parentU != parentV:
                     self.skeleton[edge[0]].append([edge[1], edge[2]])
@@ -38,16 +40,3 @@ class Boruvka:
                     self.components -= 1
 
         return self.skeleton
-
-    def getParent(self, node):
-        if node != self.parents[node]:
-            self.parents[node] = self.getParent(self.parents[node])
-        return self.parents[node]
-
-    def setup(self):
-        for node in self.graph.keys():
-            self.parents[node] = node
-            self.skeleton[node] = []
-            for edge in self.graph[node]:
-                if (min(edge[0], node), max(edge[0], node), edge[1]) not in self.edges:
-                    self.edges.add((min(edge[0], node), max(edge[0], node), edge[1]))
