@@ -8,7 +8,7 @@ class Kruskal:
         """
         self.graph = graph
         self.skeleton = {node: [] for node in graph}
-        self.parents = {node: node for node in graph}
+        self.roots = {node: node for node in graph}
         self.edges = sorted(Utils.getEdges(self.graph), key=lambda x: x[2])
 
     def findSkeleton(self):
@@ -17,8 +17,8 @@ class Kruskal:
         :return: dict[int, tuple[int, int]] (minimální kostra graf).
         """
         for edge in self.edges:
-            if Utils.getParent(edge[1], self.parents) != Utils.getParent(edge[0], self.parents):
+            if Utils.getParent(edge[1], self.roots) != Utils.getParent(edge[0], self.roots):
                 self.skeleton[edge[0]].append([edge[1], edge[2]])
                 self.skeleton[edge[1]].append([edge[0], edge[2]])
-                self.parents[Utils.getParent(edge[1], self.parents)] = Utils.getParent(edge[0], self.parents)
+                self.roots[Utils.getParent(edge[1], self.roots)] = Utils.getParent(edge[0], self.roots)
         return self.skeleton

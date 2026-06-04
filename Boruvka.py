@@ -8,18 +8,18 @@ class Boruvka:
         """
         self.graph = inpt
         self.skeleton = {node: [] for node in inpt}
-        self.parents = {node: node for node in inpt}
+        self.roots = {node: node for node in inpt}
         self.edges = Utils.getEdges(self.graph)
 
-        self.components = len(self.parents)
+        self.components = len(self.roots)
 
     def findSkeleton(self):
         while self.components > 1:
             bestEdges = {}
 
             for edge in self.edges:
-                parentU = Utils.getParent(edge[0], self.parents)
-                parentV = Utils.getParent(edge[1], self.parents)
+                parentU = Utils.getParent(edge[0], self.roots)
+                parentV = Utils.getParent(edge[1], self.roots)
 
                 if parentU == parentV:
                     continue
@@ -30,13 +30,13 @@ class Boruvka:
                     bestEdges[parentV] = edge
 
             for edge in bestEdges.values():
-                parentU = Utils.getParent(edge[0], self.parents)
-                parentV = Utils.getParent(edge[1], self.parents)
+                parentU = Utils.getParent(edge[0], self.roots)
+                parentV = Utils.getParent(edge[1], self.roots)
 
                 if parentU != parentV:
                     self.skeleton[edge[0]].append([edge[1], edge[2]])
                     self.skeleton[edge[1]].append([edge[0], edge[2]])
-                    self.parents[parentV] = parentU
+                    self.roots[parentV] = parentU
                     self.components -= 1
 
         return self.skeleton

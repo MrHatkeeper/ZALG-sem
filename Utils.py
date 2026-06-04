@@ -17,13 +17,13 @@ def getEdges(graph):
     return out
 
 
-def getParent(node, parents):
+def getParent(node, root):
     """
     Funkce, která najde reprezentanta komponenty.
     :param node: int (vrchol grafu)
-    :param parents: list (kdo ukazuje na jaký vrchol)
+    :param root: list (kdo ukazuje na jaký vrchol)
     :return: int  (vrchol grafu)
     """
-    if node != parents[node]:
-        parents[node] = getParent(parents[node], parents)
-    return parents[node]
+    if node != root[node]:
+        root[node] = getParent(root[node], root)
+    return root[node]
